@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#030508">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WorldMap">
+  <title>WorldMap — Globe 3D</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.4.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="ui">
+    <div class="glass search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un lieu..." autocomplete="off">
+      <button class="glass-btn clear-btn" id="searchClear" aria-label="Effacer" hidden>×</button>
+    </div>
+
+    <div class="search-results glass" id="searchResults" hidden></div>
+
+    <div class="glass actions">
+      <button class="glass-btn icon-btn" id="layersBtn" aria-label="Apparence">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </button>
+      <button class="glass-btn icon-btn" id="locationBtn" aria-label="Ma position">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="glass zoom-wrap">
+      <button class="glass-btn zoom-btn" id="zoomIn" aria-label="Zoom +">+</button>
+      <button class="glass-btn zoom-btn" id="zoomOut" aria-label="Zoom −">−</button>
+    </div>
+
+    <aside class="glass panel layers-panel" id="layersPanel">
+      <div class="panel-head">
+        <span>Apparence</span>
+        <button class="glass-btn close-btn" id="closeLayers" aria-label="Fermer">×</button>
+      </div>
+      <div class="panel-list">
+        <label class="glass-option"><input type="radio" name="layer" value="dark" checked><span>Sombre (rues, labels)</span></label>
+        <label class="glass-option"><input type="radio" name="layer" value="satellite"><span>Satellite</span></label>
+        <label class="glass-option"><input type="radio" name="layer" value="terrain"><span>Terrain</span></label>
+      </div>
+    </aside>
+
+    <div class="glass footer-bar" id="footerBar">
+      <span id="coords">—</span>
+      <span id="zoomLevel">—</span>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.4.0/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
